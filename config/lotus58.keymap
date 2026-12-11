@@ -1,7 +1,18 @@
-// Copyright 2022 Manna Harbour
-// https://github.com/manna-harbour/miryoku
+#include "shared/lotus58_labels.h"
 
-#include "../miryoku/custom_config.h"
-#include "../miryoku/mapping/60/lotus58.h"
-#include "../miryoku/miryoku.dtsi"
-#include "../miryoku/custom_keymap.dtsi"
+#define PHT_LEFT_KEYS  KEYS_R THUMBS_R LH2 LH1 LH0
+#define PHT_RIGHT_KEYS KEYS_L THUMBS_L RH0 RH1 RH2
+
+#define BOARD_LAYER(NODE, DISP, L1, R1, L2, R2, L3, R3, LT, RT) \
+    NODE { \
+        label = DISP; \
+        bindings = < \
+            &kp GRAVE     &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS \
+            &kp TAB       L1                                                   R1                                 &kp EQUAL \
+            &mt LCTRL ESC L2                                &none     &none    R2                                 &kp SQT   \
+            &kp LSHFT     L3                                &kp LBKT  &kp RBKT R3                                 &kp LSHFT \
+                                               &kp LGUI LT                     RT &kp LGUI \
+        >; \
+    };
+
+#include "shared/keymap.dtsi"

@@ -1,0 +1,148 @@
+#define U_STRINGIFY(x) #x
+#define U_TAPPING_TERM 200
+#define CUSTOM_TAPPING_TERM 170
+#define CUSTOM_QUICK_TAP_MS 100
+
+// Shift-function helper (matches master emission order byte-for-byte)
+#define SHIFT_FUNCTION(NAME, BINDING, SHIFT_BINDING) \
+/ { \
+  behaviors { \
+    NAME: NAME { \
+      compatible = "zmk,behavior-mod-morph"; \
+      label = U_STRINGIFY(NAME); \
+      #binding-cells = <0>; \
+      bindings = <BINDING>, <SHIFT_BINDING>; \
+      mods = <(MOD_LSFT|MOD_RSFT)>; \
+    }; \
+  }; \
+};
+
+#define SHIFT_MACRO(NAME, BINDING, SHIFT_BINDING) \
+/ { \
+  macros { \
+    ZMK_MACRO(u_macro_ ## NAME, wait-ms = <0>; bindings = <SHIFT_BINDING>;) \
+  }; \
+}; \
+SHIFT_FUNCTION(NAME, BINDING, &u_macro_ ## NAME)
+
+SHIFT_MACRO(u_bt_sel_0, &bt BT_SEL 0, &bt BT_SEL 0 &bt BT_CLR)
+SHIFT_MACRO(u_bt_sel_1, &bt BT_SEL 1, &bt BT_SEL 1 &bt BT_CLR)
+SHIFT_MACRO(u_bt_sel_2, &bt BT_SEL 2, &bt BT_SEL 2 &bt BT_CLR)
+SHIFT_MACRO(u_bt_sel_3, &bt BT_SEL 3, &bt BT_SEL 3 &bt BT_CLR)
+SHIFT_MACRO(u_bt_sel_4, &bt BT_SEL 4, &bt BT_SEL 4 &bt BT_CLR)
+
+SHIFT_FUNCTION(u_out_tog, &out OUT_TOG, &out OUT_USB)
+SHIFT_FUNCTION(u_caps_word, &caps_word, &kp CAPS)
+
+// Double-tap layer guard helper
+#define DOUBLE_TAP_GUARD(NAME, BINDING) \
+/ { \
+  behaviors { \
+    NAME: NAME { \
+      compatible = "zmk,behavior-tap-dance"; \
+      label = U_STRINGIFY(NAME); \
+      #binding-cells = <0>; \
+      tapping-term-ms = <U_TAPPING_TERM>; \
+      bindings = <&none>, <BINDING>; \
+    }; \
+  }; \
+};
+
+DOUBLE_TAP_GUARD(u_to_U_BASE,   &to U_BASE)
+DOUBLE_TAP_GUARD(u_to_U_EXTRA,  &to U_EXTRA)
+DOUBLE_TAP_GUARD(u_to_U_TAP,    &to U_TAP)
+DOUBLE_TAP_GUARD(u_to_U_BUTTON, &to U_BUTTON)
+DOUBLE_TAP_GUARD(u_to_U_NAV,    &to U_NAV)
+DOUBLE_TAP_GUARD(u_to_U_MOUSE,  &to U_MOUSE)
+DOUBLE_TAP_GUARD(u_to_U_MEDIA,  &to U_MEDIA)
+DOUBLE_TAP_GUARD(u_to_U_NUM,    &to U_NUM)
+DOUBLE_TAP_GUARD(u_to_U_SYM,    &to U_SYM)
+DOUBLE_TAP_GUARD(u_to_U_FUN,    &to U_FUN)
+
+// Mouse acceleration override
+&mmv {
+  acceleration-exponent = <U_MOUSE_MOVE_EXPONENT>;
+  time-to-max-speed-ms = <U_MOUSE_MOVE_TIME>;
+  delay-ms = <U_MOUSE_MOVE_DELAY>;
+};
+
+// Base Miryoku hold-tap behaviors
+/ {
+  behaviors {
+    u_mt: u_mt {
+      compatible = "zmk,behavior-hold-tap";
+      label = "u_mt";
+      #binding-cells = <2>;
+      tapping_term_ms = <U_TAPPING_TERM>;
+      flavor = "tap-preferred";
+      bindings = <&kp>, <&kp>;
+    };
+    u_lt: u_lt {
+      compatible = "zmk,behavior-hold-tap";
+      label = "u_lt";
+      #binding-cells = <2>;
+      tapping_term_ms = <U_TAPPING_TERM>;
+      flavor = "tap-preferred";
+      bindings = <&mo>, <&kp>;
+    };
+  };
+};
+
+// Combos (Z + X -> return to BASE, hardware-agnostic via LB4 LB3)
+/ {
+    combos {
+        compatible = "zmk,combos";
+        combo_esc {
+            timeout-ms = <50>;
+            key-positions = <LB4 LB3>;
+            bindings = <&to U_BASE>;
+        };
+    };
+};
+
+// Custom positional hold-taps & layer-tap (hardware-agnostic via PHT_LEFT_KEYS / PHT_RIGHT_KEYS)
+/ {
+    behaviors {
+        /omit-if-no-ref/ lhm: left_hand_positional_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LEFT_POSITIONAL_HOLD_TAP";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <CUSTOM_TAPPING_TERM>;
+            quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
+            global-quick-tap;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <PHT_LEFT_KEYS>;
+        };
+        /omit-if-no-ref/ rhm: right_hand_positional_hold_tap {
+            compatible = "zmk,behavior-hold-tap";
+            label = "RIGHT_POSITIONAL_HOLD_TAP";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <CUSTOM_TAPPING_TERM>;
+            quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
+            global-quick-tap;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <PHT_RIGHT_KEYS>;
+        };
+        /omit-if-no-ref/ qlt: quicktap_layer_tap {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LAYER_TAP";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <CUSTOM_TAPPING_TERM>;
+            quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
+            global-quick-tap;
+            bindings = <&mo>, <&kp>;
+        };
+    };
+};
+
+&u_mt {
+    quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
+    global-quick-tap;
+};
+&u_lt {
+    quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
+    global-quick-tap;
+};
