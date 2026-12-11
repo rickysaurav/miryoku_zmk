@@ -5,7 +5,7 @@
 
 #define BOARD_LAYER(NODE, DISP, L1, R1, L2, R2, L3, R3, LT, RT) \
     NODE { \
-        label = DISP; \
+        display-name = DISP; \
         bindings = < \
             &kp GRAVE     &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                   &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS \
             &kp TAB       L1                                                   R1                                 &kp EQUAL \

@@ -1,10 +1,15 @@
+// Native ZMK pointing speed defaults (must be defined before pointing.h)
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 20
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/ext_power.h>
-#include <dt-bindings/zmk/mouse.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <zmk-helpers/helper.h>
 
 #include "layers.h"
 
@@ -14,16 +19,13 @@
 / {
     keymap {
         compatible = "zmk,keymap";
-        LAYER(U_BASE,   "Base",   BASE_L,  BASE_R)
-        LAYER(U_EXTRA,  "Extra",  EXTRA_L, EXTRA_R)
-        LAYER(U_TAP,    "Tap",    TAP_L,   TAP_R)
-        LAYER(U_BUTTON, "Button", BTN_L,   BTN_R)
-        LAYER(U_NAV,    "Nav",    MOD_L,   NAV_R)
-        LAYER(U_MOUSE,  "Mouse",  MOUSE_L, MOUSE_R)
-        LAYER(U_MEDIA,  "Media",  MOD_L,   MEDIA_R)
-        LAYER(U_NUM,    "Num",    NUM_L,   MOD_R)
-        LAYER(U_SYM,    "Sym",    SYM_L,   MOD_R)
-        LAYER(U_FUN,    "Fun",    FUN_L,   MOD_R)
+        LAYER(base_layer,   "Base",   BASE_L,  BASE_R)
+        LAYER(button_layer, "Button", BTN_L,   BTN_R)
+        LAYER(nav_layer,    "Nav",    MOD_L,   NAV_R)
+        LAYER(media_layer,  "Media",  MOD_L,   MEDIA_R)
+        LAYER(num_layer,    "Num",    NUM_L,   MOD_R)
+        LAYER(sym_layer,    "Sym",    SYM_L,   MOD_R)
+        LAYER(fun_layer,    "Fun",    FUN_L,   MOD_R)
     };
 };
 
