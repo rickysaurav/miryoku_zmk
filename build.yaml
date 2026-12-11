@@ -1,0 +1,30 @@
+---
+include:
+  # Lotus58
+  - board: nice_nano//zmk
+    shield: lotus58_left
+    artifact-name: lotus58_left-nice_nano-zmk
+  - board: nice_nano//zmk
+    shield: lotus58_right
+    artifact-name: lotus58_right-nice_nano-zmk
+
+  # Typeractive Corne + nice!view
+  - board: nice_nano//zmk
+    shield: corne_left nice_view_adapter nice_view
+    artifact-name: corne_left-nice_view-nice_nano-zmk
+  - board: nice_nano//zmk
+    shield: corne_right nice_view_adapter nice_view
+    artifact-name: corne_right-nice_view-nice_nano-zmk
+
+  # keeb-it Acorn (Corne v3.1 wireless mod) + nice!view
+  - board: nice_nano//zmk
+    shield: acorn_central_left nice_view_adapter nice_view
+    artifact-name: acorn_central_left-nice_view-nice_nano-zmk
+  - board: nice_nano//zmk
+    shield: acorn_peripheral_right nice_view_adapter nice_view
+    artifact-name: acorn_peripheral_right-nice_view-nice_nano-zmk
+
+  # Settings reset (flash to both halves before pairing)
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings_reset-nice_nano-zmk
