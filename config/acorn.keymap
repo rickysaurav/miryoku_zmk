@@ -1,3 +1,7 @@
 // keeb-it Acorn uses the exact same 42-key matrix transform as Corne;
 // GPIO row/column pin differences are handled by the keeb-it/zmk-keyboards shield.
 #include "corne.keymap"
+
+// No rotary encoders installed (must stay disabled when CONFIG_EC11=n)
+&left_encoder { status = "disabled"; };
+&right_encoder { status = "disabled"; };
