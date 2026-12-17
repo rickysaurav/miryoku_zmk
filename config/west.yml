@@ -9,13 +9,16 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      # Zephyr 4.1 / nice_nano//zmk (swap to v0.4 tag once released)
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8 # 2026-12-06
       import: app/west.yml
     - name: zmk-keyboards
       remote: keeb-it
-      revision: main
+      # No release tags upstream; pinned to tested main commit
+      revision: c26a97971c995171cf51dcb17657c3b02ded5dc0 # 2026-01-04
     - name: zmk-helpers
       remote: urob
-      revision: main
+      # Matches ZMK main (swap to v0.4 tag alongside ZMK)
+      revision: 7bcba18fc8df27303eb92a435d33ea870cc51f98 # 2026-09-10
   self:
     path: config
