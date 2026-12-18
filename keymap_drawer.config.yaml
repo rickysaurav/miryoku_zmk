@@ -1,0 +1,32 @@
+parse_config:
+  zmk_additional_includes:
+    - "zmk-helpers/include"
+  raw_binding_map:
+    "&sys_reset": Reset
+    "&bootloader": Boot
+    "&u_caps_word": Caps Word
+    "&u_out_tog": Out Tog
+    "&u_bt_sel_0": BT 1
+    "&u_bt_sel_1": BT 2
+    "&u_bt_sel_2": BT 3
+    "&u_bt_sel_3": BT 4
+    "&to_base": To Base
+    "&to_nav": To Nav
+    "&to_num": To Num
+    "&mmv MOVE_LEFT": "Mouse ←"
+    "&mmv MOVE_DOWN": "Mouse ↓"
+    "&mmv MOVE_UP": "Mouse ↑"
+    "&mmv MOVE_RIGHT": "Mouse →"
+    "&msc SCRL_LEFT": "Scroll ←"
+    "&msc SCRL_DOWN": "Scroll ↓"
+    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_RIGHT": "Scroll →"
+    "&mkp LCLK": LClick
+    "&mkp RCLK": RClick
+    "&mkp MCLK": MClick
+    "&ext_power EP_TOG": Ext Pwr
+    "&rgb_ug RGB_EFF": RGB Eff
+    "&rgb_ug RGB_HUI": RGB Hue+
+    "&rgb_ug RGB_SAI": RGB Sat+
+    "&rgb_ug RGB_BRI": RGB Bri+
+    "&rgb_ug RGB_TOG": RGB Tog

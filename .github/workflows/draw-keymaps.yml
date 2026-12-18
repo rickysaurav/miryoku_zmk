@@ -1,0 +1,26 @@
+name: Draw ZMK Keymaps
+
+on:
+  push:
+    paths:
+      - "config/**"
+      - "keymap_drawer.config.yaml"
+      - ".github/workflows/draw-keymaps.yml"
+  pull_request:
+    paths:
+      - "config/**"
+      - "keymap_drawer.config.yaml"
+      - ".github/workflows/draw-keymaps.yml"
+  workflow_dispatch:
+
+jobs:
+  draw:
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    with:
+      keymap_patterns: "config/corne.keymap config/lotus58.keymap"
+      config_path: "keymap_drawer.config.yaml"
+      west_config_path: "config"
+      draw_args: "corne:'-z corne' lotus58:'-z lotus58'"
+      destination: "artifact"
+      artifact_name: "keymap-drawings"
+      fail_on_error: true
