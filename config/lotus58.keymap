@@ -1,8 +1,5 @@
 #include "shared/lotus58_labels.h"
 
-#define PHT_LEFT_KEYS  KEYS_R THUMBS_R LH2 LH1 LH0
-#define PHT_RIGHT_KEYS KEYS_L THUMBS_L RH0 RH1 RH2
-
 #define BOARD_LAYER(NODE, DISP, L1, R1, L2, R2, L3, R3, LT, RT) \
     NODE { \
         display-name = DISP; \

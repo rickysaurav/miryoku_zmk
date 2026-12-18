@@ -15,7 +15,7 @@ ZMK_HOLD_TAP(lhm,
     quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
     require-prior-idle-ms = <CUSTOM_PRIOR_IDLE>;
     bindings = <&kp>, <&kp>;
-    hold-trigger-key-positions = <PHT_LEFT_KEYS>;
+    hold-trigger-key-positions = <KEYS_R THUMBS_R>;
 )
 
 ZMK_HOLD_TAP(rhm,
@@ -24,7 +24,7 @@ ZMK_HOLD_TAP(rhm,
     quick-tap-ms = <CUSTOM_QUICK_TAP_MS>;
     require-prior-idle-ms = <CUSTOM_PRIOR_IDLE>;
     bindings = <&kp>, <&kp>;
-    hold-trigger-key-positions = <PHT_RIGHT_KEYS>;
+    hold-trigger-key-positions = <KEYS_L THUMBS_L>;
 )
 
 ZMK_HOLD_TAP(qlt,
